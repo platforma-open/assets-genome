@@ -40,7 +40,7 @@ if ! command -v "${STAR_CMD}" >/dev/null; then
             set -x
             mkdir -p "downloads"
             cd "downloads"
-            wget --output-document "STAR.zip" \
+            wget --tries=5 --retry-connrefused --waitretry=10 --output-document "STAR.zip" \
                 "https://github.com/alexdobin/STAR/releases/download/${_star_version}/STAR_${_star_version}.zip"
             unzip -o STAR.zip
         )
@@ -96,13 +96,13 @@ if [[ "$REMOTE_FILES" == "true" ]];then
   # Download and decompress genome DNA fasta file
   GENOME_FILENAME="genome.fa"
   echo "Downloading and decompressing genome for ${SPECIES} ${ASSEMBLY_VERSION}..."
-  wget -nv -O genome.fa.gz ${GENOME_URL}
+  wget --tries=5 --retry-connrefused --waitretry=10 -nv -O genome.fa.gz ${GENOME_URL}
   gunzip --force genome.fa.gz
 
   # Download genome annotation GTF file
   GTF_FILENAME="${SPECIES}_${ASSEMBLY_VERSION}_annotations.gtf"
   echo "Downloading and decompressing annotations for ${SPECIES} ${ASSEMBLY_VERSION}..."
-  wget -nv -O ${GTF_FILENAME}.gz ${GTF_URL}
+  wget --tries=5 --retry-connrefused --waitretry=10 -nv -O ${GTF_FILENAME}.gz ${GTF_URL}
   gunzip --force ${GTF_FILENAME}.gz
 elif [[ "$LOCAL_FILES" == "true" ]];then
   CURRENT_DIR="${PARENT_SCRIPT_PATH}"
